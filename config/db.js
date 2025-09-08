@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const MONGO_URI = process.env.MONGO_URI || "mongodb+srv://demouser:root@demo1.jue0ovy.mongodb.net/demoDatabase";
+const MONGO_URI = process.env.MONGO_URI || "";
 
 const connectDB = async () => {
     try {
