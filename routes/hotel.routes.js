@@ -1,12 +1,12 @@
 const express = require("express");
-const hotelController = require("../controllers/hotel.controller");
+const controller = require("../controllers/hotel.controller");
 
 const router = express.Router();
 
-router.get("/", hotelController.getHotels);
-router.get("/:id", hotelController.getHotelDetail);
-router.post("/", hotelController.createHotel);
-router.put("/:id", hotelController.updateHotel);
-router.delete("/:id", hotelController.deleteHotel);
+router.get("/", controller.getHotels);
+router.get("/:id", controller.getHotelDetail);
+router.post("/", controller.createHotel);
+router.put("/:id", controller.updateHotel);
+router.delete("/:id", controller.deleteHotel);
 
 module.exports = router;

@@ -1,14 +1,15 @@
 
 
-const userService = require("../services/user.service");
+const services = require("../services/user.service");
 const HTTP_STATUS = require("../utils/httpStatus.util");
+const { generateToken } = require("../utils/jwt.util");
 const MESSAGES = require("../utils/message.util");
 const createResponse = require("../utils/response.util");
 
 class UserController {
     async getUser(req, res, next) {
         try {
-            const users = await userService.getUsers();
+            const users = await services.getUsers();
             return createResponse({
                 res,
                 status: HTTP_STATUS.OK,
@@ -22,15 +23,14 @@ class UserController {
     }
     async getUserDetail(req, res, next) {
         try {
-            const user = await userService.getUserById(req.params.id)
-                if (!user) {
-                    return createResponse({
-                        res,
-                        status: HTTP_STATUS.NOT_FOUND,
-                        message: MESSAGES.USER.NOT_FOUND,
-                    });
-                }
-
+            const user = await services.getUserById(req.params.id)
+            if (!user) {
+                return createResponse({
+                    res,
+                    status: HTTP_STATUS.NOT_FOUND,
+                    message: MESSAGES.USER.NOT_FOUND,
+                });
+            }
             return createResponse({
                 res,
                 status: HTTP_STATUS.OK,
@@ -44,12 +44,19 @@ class UserController {
     }
     async createUser(req, res, next) {
         try {
-            const user = await userService.createUser(req.body);
+            const user = await services.createUser(req.body);
+
+            // Generate token
+            const token = generateToken(user._id, user.role);
+
+            // Don’t return password
+            const { password, ...userWithoutPassword } = user._doc;
+
             return createResponse({
                 res,
                 status: HTTP_STATUS.CREATED,
                 message: MESSAGES.USER.CREATE_SUCCESS,
-                payload: user,
+                payload: { ...userWithoutPassword, token },
             });
         } catch (error) {
             console.log("Create User >>> ", error);
@@ -58,7 +65,7 @@ class UserController {
     }
     async updateUser(req, res, next) {
         try {
-            const user = await userService.updateUser(req.params.id, req.body);
+            const user = await services.updateUser(req.params.id, req.body);
             if (!user) {
                 return createResponse({
                     res,
@@ -79,7 +86,7 @@ class UserController {
     }
     async deleteUser(req, res, next) {
         try {
-            const user = await userService.deleteUser(req.params.id);
+            const user = await services.deleteUser(req.params.id);
             if (!user) {
                 return createResponse({
                     res,

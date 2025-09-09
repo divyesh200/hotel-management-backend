@@ -41,6 +41,8 @@ const MESSAGES = {
         SERVER_ERROR: "Something went wrong. Please try again later.",
         BAD_REQUEST: "Invalid request data",
         FORBIDDEN: "You don’t have permission to perform this action",
+        INVALID_TOKEN: "Invalid or expired token",
+        NO_TOKEN: "Token is missing",
     }
 };
 

@@ -1,4 +1,4 @@
-const hotelService = require("../services/hotel.service");
+const services = require("../services/hotel.service");
 const HTTP_STATUS = require("../utils/httpStatus.util");
 const MESSAGES = require("../utils/message.util");
 const createResponse = require("../utils/response.util");
@@ -6,7 +6,7 @@ const createResponse = require("../utils/response.util");
 class HotelController {
     async getHotels(req, res, next) {
         try {
-            const hotel = await hotelService.getHotel();
+            const hotel = await services.getHotel();
             return createResponse({
                 res,
                 status: HTTP_STATUS.OK,
@@ -19,7 +19,7 @@ class HotelController {
     }
     async getHotelDetail(req, res, next) {
         try {
-            const hotel = await hotelService.getHotelById(req.params.id)
+            const hotel = await services.getHotelById(req.params.id)
             if (!hotel) {
                 return createResponse({
                     res,
@@ -40,7 +40,7 @@ class HotelController {
     }
     async createHotel(req, res, next) {
         try {
-            const hotel = await hotelService.createHotel(req.body);
+            const hotel = await services.createHotel(req.body);
             createResponse({
                 res,
                 status: HTTP_STATUS.CREATED,
@@ -53,7 +53,7 @@ class HotelController {
     }
     async updateHotel(req, res, next) {
         try {
-            const hotel = await hotelService.updateHotel(req.params.id, req.body);
+            const hotel = await services.updateHotel(req.params.id, req.body);
             if (!hotel) {
                 return createResponse({
                     res,
@@ -74,7 +74,7 @@ class HotelController {
     }
     async deleteHotel(req, res, next) {
         try {
-            const user = await hotelService.deleteHotel(req.params.id);
+            const user = await services.deleteHotel(req.params.id);
             if (!user) {
                 return createResponse({
                     res,

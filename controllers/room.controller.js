@@ -5,6 +5,8 @@ const createResponse = require("../utils/response.util");
 
 class RoomController {
     async getRoom(req, res, next) {
+        console.log("req >> ", req.headers.authorization);
+
         try {
             const room = await roomService.getRoom(req.query);
             return createResponse({

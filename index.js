@@ -4,6 +4,8 @@ const connectDB = require("./config/db");
 const userRoutes = require("./routes/user.routes");
 const hotelRoutes = require("./routes/hotel.routes");
 const roomRoutes = require("./routes/room.routes");
+const errorHandler = require("./middlewares/error.middleware");
+const AppError = require("./utils/appError.util");
 
 const app = express();
 const PORT = process.env.PORT || 3030;
@@ -20,6 +22,9 @@ app.use("/api/user", userRoutes);
 app.use("/api/hotel", hotelRoutes);
 app.use("/api/room", roomRoutes);
 
+// Global error handler (MUST be after routes)
+app.use(errorHandler);
+
 // Start server only after DB connection
 const startServer = async () => {
     try {
@@ -28,6 +33,7 @@ const startServer = async () => {
             console.log(`🚀 Server running on http://localhost:${PORT}`);
         });
     } catch (err) {
+
         console.error("❌ Server failed to start:", err.message);
         process.exit(1);
     }

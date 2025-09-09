@@ -1,4 +1,6 @@
 const User = require('../models/user.model')
+const bcrypt = require("bcryptjs");
+const { hashPassword } = require('../utils/password.util');
 class UserService {
     async getUsers() {
         return User.find()
@@ -7,6 +9,8 @@ class UserService {
         return User.findById(id);
     }
     async createUser(data) {
+        // Hash password before saving
+        data.password = await hashPassword(data.password);
         const user = new User(data);
         return await user.save();
     }
