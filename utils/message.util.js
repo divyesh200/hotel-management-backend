@@ -5,6 +5,10 @@ const MESSAGES = {
         CREATE_SUCCESS: "User created successfully!",
         UPDATE_SUCCESS: "User updated successfully!",
         DELETE_SUCCESS: "User deleted successfully!",
+        INVALID_EMAIL: "Invalid Email!",
+        INVALID_PASSWORD: "Invalid Password!",
+        INVALID_CREDENTIALS: "Invalid Credentials!",
+        LOGIN_SUCCESS: "Login Successfully!",
 
         NOT_FOUND: "User not found",
         CREATE_FAIL: "Failed to create user",

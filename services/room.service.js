@@ -35,7 +35,7 @@ class RoomService {
             sort = { [query.sortBy]: order };
         }
 
-        let roomsQuery = Room.find(filter).populate("hotel", "name address").sort(sort);;
+        let roomsQuery = Room.find(filter).populate("hotel", "name address").populate("user", "name _id").sort(sort);;
 
         if (!query.showAll || query.showAll === "false") {
             roomsQuery = roomsQuery.skip(skip).limit(recordsPerPage);
@@ -58,7 +58,7 @@ class RoomService {
         return room.save();
     }
     async getRoomById(id) {
-        return Room.findById(id);
+        return Room.findById(id).populate("hotel", "name address").populate("user", "name _id");
     }
     async updateRoom(id, data) {
         return Room.findByIdAndUpdate(id, data, { new: true });

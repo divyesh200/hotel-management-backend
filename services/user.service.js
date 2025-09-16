@@ -8,6 +8,9 @@ class UserService {
     async getUserById(id) {
         return User.findById(id);
     }
+    async getUserByEmail(email) {
+        return User.findOne({ email });
+    }
     async createUser(data) {
         // Hash password before saving
         data.password = await hashPassword(data.password);

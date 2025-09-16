@@ -1,5 +1,6 @@
 
 const mongoose = require("mongoose");
+const { USER_ROLES } = require("../constant");
 
 const UserSchema = new mongoose.Schema(
     {
@@ -14,9 +15,10 @@ const UserSchema = new mongoose.Schema(
         },
         role: {
             type: String,
-            enum: ["user", "dealer", "admin"],
-            default: "user"
-        }
+            enum: [USER_ROLES.USER, USER_ROLES.DEALER, USER_ROLES.ADMIN],
+            default: USER_ROLES.USER
+        },
+        hotel: [{ type: mongoose.Schema.Types.ObjectId, ref: "Hotel" }]
     }
     , { timestamps: true }
 )

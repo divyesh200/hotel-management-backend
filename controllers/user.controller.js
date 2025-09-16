@@ -1,5 +1,3 @@
-
-
 const services = require("../services/user.service");
 const HTTP_STATUS = require("../utils/httpStatus.util");
 const { generateToken } = require("../utils/jwt.util");
@@ -44,7 +42,11 @@ class UserController {
     }
     async createUser(req, res, next) {
         try {
-            const user = await services.createUser(req.body);
+            const { role } = req.body;
+            const allowedRoles = ["user", "dealer"];
+            const userRole = allowedRoles.includes(role) ? role : "user";
+            const formData = { ...req.body, role: userRole };
+            const user = await services.createUser(formData);
 
             // Generate token
             const token = generateToken(user._id, user.role);
@@ -59,7 +61,7 @@ class UserController {
                 payload: { ...userWithoutPassword, token },
             });
         } catch (error) {
-            console.log("Create User >>> ", error);
+            console.log("Create User Error >>> ", error);
             next(error);
         }
     }
