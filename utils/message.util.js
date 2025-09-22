@@ -24,6 +24,30 @@ const MESSAGES = {
 
         NOT_FOUND: "Hotel not found",
     },
+    EQUIPMENT: {
+        FETCH_SUCCESS: "Equipment fetched successfully!",
+        CREATE_SUCCESS: "Equipment created successfully!",
+        UPDATE_SUCCESS: "Equipment updated successfully!",
+        DELETE_SUCCESS: "Equipment deleted successfully!",
+
+        NOT_FOUND: "Equipment not found",
+    },
+    CATEGORY: {
+        FETCH_SUCCESS: "Category fetched successfully!",
+        CREATE_SUCCESS: "Category created successfully!",
+        UPDATE_SUCCESS: "Category updated successfully!",
+        DELETE_SUCCESS: "Category deleted successfully!",
+
+        NOT_FOUND: "Category not found",
+    },
+    FAVORITE: {
+        FETCH_SUCCESS: "Favorite fetched successfully!",
+        CREATE_SUCCESS: "Favorite created successfully!",
+        UPDATE_SUCCESS: "Favorite updated successfully!",
+        DELETE_SUCCESS: "Favorite deleted successfully!",
+
+        NOT_FOUND: "Favorite not found",
+    },
 
     ROOM: {
         FETCH_SUCCESS: "Rooms fetched successfully!",

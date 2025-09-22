@@ -7,6 +7,7 @@ const roomRoutes = require("./routes/room.routes");
 const authRoutes = require("./routes/auth.routes");
 const categoryRoutes = require("./routes/category.routes");
 const equipmentRoutes = require("./routes/equipment.routes");
+const favoriteRoutes = require("./routes/favorite.routes");
 const errorHandler = require("./middlewares/error.middleware");
 const AppError = require("./utils/appError.util");
 
@@ -27,6 +28,7 @@ app.use("/api/hotel", hotelRoutes);
 app.use("/api/room", roomRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/equipments", equipmentRoutes);
+app.use("/api/favorite", favoriteRoutes);
 
 // Global error handler (MUST be after routes)
 app.use(errorHandler);

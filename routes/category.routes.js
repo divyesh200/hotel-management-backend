@@ -1,18 +1,15 @@
 const express = require("express");
-const {
-    createCategory,
-    getCategories,
-    updateCategory,
-    deleteCategory,
-} = require("../controllers/category.controller");
-const { protect } = require("../middlewares/auth.middleware");
+const controller = require("../controllers/category.controller");
+const { protect, restrictTo } = require("../middlewares/auth.middleware");
+const { USER_ROLES } = require("../constant");
 
 const router = express.Router();
 
-// Only logged-in users (owners/admins) can create categories
-router.post("/", protect, createCategory);
-router.get("/", getCategories);
-router.put("/:id", protect, updateCategory);
-router.delete("/:id", protect, deleteCategory);
+
+router.get("/", protect, restrictTo(USER_ROLES.DEALER, USER_ROLES.ADMIN), controller.getCategory);
+router.get("/:id", protect, restrictTo(USER_ROLES.DEALER, USER_ROLES.ADMIN), controller.getCategoryDetail);
+router.post("/", protect, restrictTo(USER_ROLES.DEALER, USER_ROLES.ADMIN), controller.createCategory);
+router.put("/:id", protect, restrictTo(USER_ROLES.DEALER, USER_ROLES.ADMIN), controller.updateCategory);
+router.delete("/:id", protect, restrictTo(USER_ROLES.DEALER, USER_ROLES.ADMIN), controller.deleteCategory);
 
 module.exports = router;

@@ -1,18 +1,14 @@
 const express = require("express");
-const {
-    createEquipment,
-    getEquipments,
-    updateEquipment,
-    deleteEquipment,
-} = require("../controllers/equipment.controller");
-const { protect } = require("../middlewares/auth.middleware");
+const controller = require("../controllers/equipment.controller");
+const { protect, restrictTo } = require("../middlewares/auth.middleware");
+const { USER_ROLES } = require("../constant");
 
 const router = express.Router();
 
-// Only logged-in users (owners/admins) can manage equipments
-router.post("/", protect, createEquipment);
-router.get("/", getEquipments);
-router.put("/:id", protect, updateEquipment);
-router.delete("/:id", protect, deleteEquipment);
+router.get("/", protect, controller.getEquipments);
+router.get("/:id", protect, controller.getEquipmentDetail);
+router.post("/", protect, controller.createEquipment);
+router.put("/:id", protect, controller.updateEquipment);
+router.delete("/:id", protect, controller.deleteEquipment);
 
 module.exports = router;
