@@ -5,10 +5,13 @@ const { USER_ROLES } = require("../constant");
 
 const router = express.Router();
 
-router.get("/", protect, restrictTo(USER_ROLES.DEALER, USER_ROLES.ADMIN), controller.getFavorite);
-router.get("/:id", protect, restrictTo(USER_ROLES.DEALER, USER_ROLES.ADMIN), controller.getFavoriteDetail);
-router.post("/", protect, restrictTo(USER_ROLES.DEALER, USER_ROLES.ADMIN), controller.createFavorite);
-router.put("/:id", protect, restrictTo(USER_ROLES.DEALER, USER_ROLES.ADMIN), controller.updateFavorite);
-router.delete("/:id", protect, restrictTo(USER_ROLES.DEALER, USER_ROLES.ADMIN), controller.deleteFavorite);
+
+router.get("/me", protect, controller.getMyFavorites);
+
+router.post("/hotel/:hotelId", protect, controller.addHotelToFavorites);
+router.delete("/hotel/:hotelId", protect, controller.removeHotelFromFavorites);
+
+router.post("/room/:roomId", protect, controller.addRoomToFavorites);
+router.delete("/room/:roomId", protect, controller.removeRoomFromFavorites);
 
 module.exports = router;

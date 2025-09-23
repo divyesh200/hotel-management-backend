@@ -1,101 +1,80 @@
 const services = require("../services/favorites.service");
 const HTTP_STATUS = require("../utils/httpStatus.util");
 const MESSAGES = require("../utils/message.util");
-const checkOwnership = require("../utils/ownership.util");
 const createResponse = require("../utils/response.util");
 
 class FavoriteController {
-    async getFavorite(req, res, next) {
+    async getMyFavorites(req, res, next) {
         try {
-            const category = await services.getFavorites(req.query);
+            const favorites = await services.getUserFavorites(req.user.id);
             return createResponse({
                 res,
                 status: HTTP_STATUS.OK,
                 message: MESSAGES.FAVORITE.FETCH_SUCCESS,
-                payload: category
-            })
-        } catch (error) {
-            console.log("Get FAVORITE ERROR >>> ", error);
-        }
-    }
-    async getFavoriteDetail(req, res, next) {
-        try {
-            const category = await services.getFavoritesById(req.params.id)
-            if (!category) {
-                return createResponse({
-                    res,
-                    status: HTTP_STATUS.NOT_FOUND,
-                    message: MESSAGES.FAVORITE.NOT_FOUND,
-                });
-            }
-            return createResponse({
-                res,
-                status: HTTP_STATUS.OK,
-                message: MESSAGES.FAVORITE.FETCH_SUCCESS,
-                payload: category,
+                payload: favorites
             });
         } catch (error) {
-            console.log("Get Single FAVORITE ERROR >>> ", error);
+            console.log("Get My Favorites ERROR >>> ", error);
             next(error);
         }
     }
-    async createFavorite(req, res, next) {
-        const formData = { ...req.body, user: req.user.id }
+
+    async addHotelToFavorites(req, res, next) {
         try {
-            const category = await services.createFavorites(formData);
-            createResponse({
+            const favorites = await services.addHotelToFavorites(req.user.id, req.params.hotelId);
+            return createResponse({
                 res,
                 status: HTTP_STATUS.CREATED,
-                message: MESSAGES.FAVORITE.CREATE_SUCCESS,
-                payload: category
+                message: "Hotel added to favorites",
+                payload: favorites
             });
         } catch (error) {
-            console.log("Create Favorite Error >>> ", error);
-        }
-    }
-    async updateFavorite(req, res, next) {
-        try {
-            const categoryData = await services.getFavoritesById(req.params.id)
-            const errorCheck = checkOwnership({ resource: categoryData, userId: req.user.id, resourceName: "Equipment" });
-            if (errorCheck) {
-                return createResponse({ res, ...errorCheck });
-            }
-            const category = await services.updateFavorites(req.params.id, req.body);
-            if (!category) {
-                return createResponse({
-                    res,
-                    status: HTTP_STATUS.NOT_FOUND,
-                    message: MESSAGES.FAVORITE.NOT_FOUND,
-                });
-            }
-            return createResponse({
-                res,
-                status: HTTP_STATUS.OK,
-                message: MESSAGES.FAVORITE.UPDATE_SUCCESS,
-                payload: category,
-            });
-        } catch (error) {
-            console.log("Update FAVORITE ERROR >>> ", error);
+            console.log("Add Hotel Favorite Error >>> ", error);
             next(error);
         }
     }
-    async deleteFavorite(req, res, next) {
+
+    async addRoomToFavorites(req, res, next) {
         try {
-            const categoryData = await services.getFavoritesById(req.params.id)
+            const favorites = await services.addRoomToFavorites(req.user.id, req.params.roomId);
+            return createResponse({
+                res,
+                status: HTTP_STATUS.CREATED,
+                message: "Room added to favorites",
+                payload: favorites
+            });
+        } catch (error) {
+            console.log("Add Room Favorite Error >>> ", error);
+            next(error);
+        }
+    }
 
-            const errorCheck = checkOwnership({ resource: categoryData, userId: req.user.id, resourceName: "Equipment" });
-            if (errorCheck) {
-                return createResponse({ res, ...errorCheck });
-            }
-            await services.deleteFavorites(req.params.id);
-
+    async removeHotelFromFavorites(req, res, next) {
+        try {
+            const favorites = await services.removeHotelFromFavorites(req.user.id, req.params.hotelId);
             return createResponse({
                 res,
                 status: HTTP_STATUS.OK,
-                message: MESSAGES.FAVORITE.DELETE_SUCCESS,
+                message: "Hotel removed from favorites",
+                payload: favorites
             });
         } catch (error) {
-            console.log("Delete FAVORITE ERROR >>> ", error);
+            console.log("Remove Hotel Favorite Error >>> ", error);
+            next(error);
+        }
+    }
+
+    async removeRoomFromFavorites(req, res, next) {
+        try {
+            const favorites = await services.removeRoomFromFavorites(req.user.id, req.params.roomId);
+            return createResponse({
+                res,
+                status: HTTP_STATUS.OK,
+                message: "Room removed from favorites",
+                payload: favorites
+            });
+        } catch (error) {
+            console.log("Remove Room Favorite Error >>> ", error);
             next(error);
         }
     }

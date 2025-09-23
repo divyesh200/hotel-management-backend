@@ -28,7 +28,7 @@ app.use("/api/hotel", hotelRoutes);
 app.use("/api/room", roomRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/equipments", equipmentRoutes);
-app.use("/api/favorite", favoriteRoutes);
+app.use("/api/favorites", favoriteRoutes);
 
 // Global error handler (MUST be after routes)
 app.use(errorHandler);
